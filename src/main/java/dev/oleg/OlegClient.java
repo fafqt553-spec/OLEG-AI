@@ -16,6 +16,8 @@ public final class OlegClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         EntityRendererRegistry.register(OlegEntities.OLEG, OlegRenderer::new);
+        ClientPlayNetworking.registerGlobalReceiver(OlegSpeechPayload.ID,
+                (payload, context) -> OlegSpeech.speak(payload.text()));
         talkKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
             "key.oleg_companion.push_to_talk",
             InputUtil.Type.KEYSYM,
