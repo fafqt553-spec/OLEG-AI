@@ -3,6 +3,7 @@ package dev.oleg;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
+import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.minecraft.client.option.KeyBinding;
 import net.minecraft.client.util.InputUtil;
 import org.lwjgl.glfw.GLFW;
@@ -13,11 +14,12 @@ public final class OlegClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+        EntityRendererRegistry.register(OlegEntities.OLEG, OlegRenderer::new);
         talkKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
             "key.oleg_companion.push_to_talk",
             InputUtil.Type.KEYSYM,
             GLFW.GLFW_KEY_V,
-            "category.misc"
+            KeyBinding.MISC_CATEGORY
         ));
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             boolean down = talkKey.isPressed();
