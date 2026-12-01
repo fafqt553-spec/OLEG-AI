@@ -10,7 +10,7 @@ public record OlegVoicePayload(boolean recording) implements CustomPayload {
     public static final Id<OlegVoicePayload> ID =
             new Id<>(Identifier.of(OlegCompanion.MOD_ID, "voice_state"));
     public static final PacketCodec<RegistryByteBuf, OlegVoicePayload> CODEC =
-            PacketCodec.tuple(PacketCodecs.BOOL, OlegVoicePayload::recording, OlegVoicePayload::new);
+            PacketCodec.tuple(PacketCodecs.BOOLEAN, OlegVoicePayload::recording, OlegVoicePayload::new);
 
     @Override
     public Id<? extends CustomPayload> getId() {
