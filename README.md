@@ -1,18 +1,38 @@
-# OLEG AI
+# OLEG — Minecraft Companion
 
-A Fabric mod for Minecraft 1.21.4 single-player worlds.
+A Fabric companion mod for Minecraft 1.21.4.
 
-## Project goals
+OLEG is designed as a persistent in-world companion with Russian voice interaction, task execution, an inventory, and a relationship system.
 
-- A persistent companion NPC that follows the player and can perform in-world tasks.
-- Russian voice interaction using Simple Voice Chat push-to-talk.
-- Optional cloud AI for speech recognition and dialogue; API keys are configured locally and must never be committed.
-- Companion inventory, tool requirements, combat assistance, and relationship state.
+## Target environment
 
-## Development status
+- Minecraft 1.21.4
+- Fabric Loader
+- Java 21
+- Single-player worlds
 
-This repository is being set up. Features are goals, not implemented or tested yet.
+## Planned systems
+
+- Companion entity that follows and assists the player
+- Russian push-to-talk voice commands through Simple Voice Chat
+- Optional cloud speech recognition and dialogue
+- Companion inventory and tool-aware gathering
+- Combat assistance and relationship / anger system
 
 ## Build
 
-The project build instructions will be added after the Fabric project and dependencies are configured.
+Run:
+
+```bash
+./gradlew build
+```
+
+The distributable mod JAR is generated in `build/libs/`.
+
+## Security
+
+Never commit API keys. Configure private credentials locally.
+
+## Status
+
+Initial project setup. The gameplay and voice systems are not yet implemented.
