@@ -1,50 +1,54 @@
 package dev.fafqt.triggerbot;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
+import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.phys.EntityHitResult;
-import net.minecraft.network.chat.Component;
-import org.lwjgl.glfw.GLFW;
 
 public final class TriggerBotClient implements ClientModInitializer {
     public static final TriggerBotConfig CONFIG = new TriggerBotConfig();
-    private static boolean rWasDown;
-    private static boolean menuWasDown;
+    private static final KeyMapping.Category CATEGORY =
+            KeyMapping.Category.register(Identifier.fromNamespaceAndPath("triggerbot", "main"));
+    private static final KeyMapping TOGGLE_KEY =
+            new KeyMapping("key.triggerbot.toggle", InputConstants.KEY_R, CATEGORY);
+    private static final KeyMapping MENU_KEY =
+            new KeyMapping("key.triggerbot.menu", InputConstants.KEY_INSERT, CATEGORY);
     private static int attackTimer;
 
     @Override
     public void onInitializeClient() {
         CONFIG.load();
+        KeyMappingHelper.registerKeyMapping(TOGGLE_KEY);
+        KeyMappingHelper.registerKeyMapping(MENU_KEY);
         ClientTickEvents.END_CLIENT_TICK.register(TriggerBotClient::tick);
     }
 
     private static void tick(Minecraft client) {
-        if (client.getWindow() == null) return;
-        long window = client.getWindow().handle();
-        boolean rDown = GLFW.glfwGetKey(window, GLFW.GLFW_KEY_R) == GLFW.GLFW_PRESS;
-        boolean menuDown = GLFW.glfwGetKey(window, GLFW.GLFW_KEY_RIGHT_SHIFT) == GLFW.GLFW_PRESS;
-
-        if (rDown && !rWasDown) {
+        while (TOGGLE_KEY.consumeClick()) {
             CONFIG.enabled = !CONFIG.enabled;
             CONFIG.save();
             if (client.player != null) {
-                client.player.displayClientMessage(
-                    Component.literal("TriggerBot: " + (CONFIG.enabled ? "ON" : "OFF")), true);
+                client.gui.setOverlayMessage(
+                        Component.literal("TriggerBot: " + (CONFIG.enabled ? "ON" : "OFF")), false);
             }
         }
-        if (menuDown && !menuWasDown) client.setScreen(new TriggerBotScreen());
-        rWasDown = rDown;
-        menuWasDown = menuDown;
+        while (MENU_KEY.consumeClick()) {
+            client.gui.setScreen(new TriggerBotScreen());
+        }
 
         if (attackTimer > 0) attackTimer--;
         if (!CONFIG.enabled || attackTimer > 0 || client.player == null
                 || client.level == null || client.gameMode == null) return;
-        if (client.screen != null || client.player.isUsingItem()) return;
+        if (client.gui.screen() != null || client.player.isUsingItem()) return;
         if (!(client.hitResult instanceof EntityHitResult hit)) return;
         if (!(hit.getEntity() instanceof LivingEntity target) || !target.isAlive()) return;
         if (client.player.distanceToSqr(target) > CONFIG.range * CONFIG.range) return;
@@ -54,7 +58,6 @@ public final class TriggerBotClient implements ClientModInitializer {
         if (!allowed || client.player.getAttackStrengthScale(0.5F) < 1.0F) return;
 
         client.gameMode.attack(client.player, target);
-        client.player.swing(InteractionHand.MAIN_HAND);
         attackTimer = CONFIG.delayTicks;
     }
 }
