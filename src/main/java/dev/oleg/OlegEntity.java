@@ -36,6 +36,7 @@ public final class OlegEntity extends PathAwareEntity {
     public void tick() {
         super.tick();
         if (getWorld().isClient || !(getWorld() instanceof ServerWorld serverWorld)) return;
+        anger = OlegConfig.get().anger;
         PlayerEntity player = serverWorld.getClosestPlayer(this, 32.0);
         if (player == null) {
             getNavigation().stop();
