@@ -4,16 +4,26 @@
   "version": "${version}",
   "name": "OLEG AI",
   "description": "A Russian-speaking AI companion for Minecraft.",
-  "authors": ["OLEG Team"],
+  "authors": [
+    "OLEG Team"
+  ],
   "environment": "*",
   "entrypoints": {
-    "main": ["dev.oleg.OlegCompanion"],
-    "client": ["dev.oleg.OlegClient"]
+    "main": [
+      "dev.oleg.OlegCompanion"
+    ],
+    "client": [
+      "dev.oleg.OlegClient"
+    ],
+    "voicechat": [
+      "dev.oleg.OlegVoicePlugin"
+    ]
   },
   "depends": {
     "fabricloader": ">=0.16.0",
     "minecraft": "~1.21.4",
     "java": ">=21",
-    "fabric-api": "*"
+    "fabric-api": "*",
+    "voicechat_api": ">=2.6.0"
   }
 }
