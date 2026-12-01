@@ -11,6 +11,7 @@ public final class OlegCompanion implements ModInitializer {
     @Override
     public void onInitialize() {
         OlegConfig.load();
+        OlegEntities.initialize();
         OlegCommands.register();
         LOGGER.info("OLEG AI initialized.");
     }
