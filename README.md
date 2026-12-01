@@ -14,6 +14,7 @@ A Fabric companion mod for **Minecraft Java 1.21.4**.
 - `/oleg ask <message>` — Russian AI chat through Groq
 - Push-to-talk voice capture through Simple Voice Chat (default V, configurable in Minecraft Controls)
 - Russian speech-to-text through Groq Whisper; recognized speech is sent to OLEG's AI dialogue
+- Spoken AI replies through the installed Russian Windows speech voice (when available)
 
 ## Requirements
 
