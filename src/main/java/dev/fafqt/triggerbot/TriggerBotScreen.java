@@ -1,6 +1,5 @@
 package dev.fafqt.triggerbot;
 
-import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
@@ -47,17 +46,6 @@ public final class TriggerBotScreen extends Screen {
     private Component mobsText() { return Component.literal("Mobs: " + (config.attackMobs ? "ON" : "OFF")); }
     private Component rangeText() { return Component.literal(String.format(java.util.Locale.ROOT, "Range: %.1f blocks", config.range)); }
     private Component delayText() { return Component.literal("Delay: " + config.delayTicks + " ticks"); }
-
-    @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        renderBackground(graphics, mouseX, mouseY, partialTick);
-        int cx = width / 2;
-        graphics.fill(cx - 125, height / 2 - 94, cx + 125, height / 2 + 88, 0xE8171B27);
-        graphics.drawCenteredString(font, title, cx, height / 2 - 88, 0xFFFFFFFF);
-        super.render(graphics, mouseX, mouseY, partialTick);
-        graphics.drawCenteredString(font, Component.literal("R: toggle  |  Right Shift: menu"),
-                cx, height / 2 + 94, 0xFFB7C2D8);
-    }
 
     @Override
     public boolean isPauseScreen() { return false; }
