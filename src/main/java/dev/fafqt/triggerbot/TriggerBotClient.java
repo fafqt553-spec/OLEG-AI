@@ -37,20 +37,16 @@ public final class TriggerBotClient implements ClientModInitializer {
         while (TOGGLE_KEY.consumeClick()) {
             CONFIG.enabled = !CONFIG.enabled;
             CONFIG.save();
-            if (client.player != null) {
-                client.player.displayClientMessage(
-                        Component.literal("TriggerBot " + (CONFIG.enabled ? "ON" : "OFF")), true);
-            }
         }
 
         while (MENU_KEY.consumeClick()) {
-            client.setScreen(new TriggerBotScreen());
+            client.gui.setScreen(new TriggerBotScreen());
         }
 
         if (attackTimer > 0) attackTimer--;
         if (!CONFIG.enabled || attackTimer > 0 || client.player == null
                 || client.level == null || client.gameMode == null) return;
-        if (client.screen != null || client.player.isUsingItem()) return;
+        if (client.gui.screen() != null || client.player.isUsingItem()) return;
         if (!(client.hitResult instanceof EntityHitResult hit)) return;
         if (!(hit.getEntity() instanceof LivingEntity target) || !target.isAlive()) return;
 
