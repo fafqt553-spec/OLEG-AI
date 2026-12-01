@@ -1,10 +1,8 @@
-name: Build OLEG Companion
+name: Build OLEG AI
 
 on:
   push:
-    branches: [ main ]
   pull_request:
-    branches: [ main ]
   workflow_dispatch:
 
 jobs:
@@ -20,9 +18,10 @@ jobs:
         with:
           gradle-version: '8.10.2'
       - name: Build mod
-        run: gradle build
+        run: gradle build --no-daemon
       - name: Upload mod JAR
         uses: actions/upload-artifact@v4
         with:
-          name: oleg-companion
+          name: oleg-ai
           path: build/libs/*.jar
+          if-no-files-found: error
