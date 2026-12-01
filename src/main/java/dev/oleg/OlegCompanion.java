@@ -13,6 +13,7 @@ public final class OlegCompanion implements ModInitializer {
         OlegConfig.load();
         OlegEntities.initialize();
         OlegCommands.register();
+        OlegNetworking.register();
         LOGGER.info("OLEG AI initialized.");
     }
 }
