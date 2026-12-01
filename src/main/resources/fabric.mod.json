@@ -1,29 +1,18 @@
 {
   "schemaVersion": 1,
-  "id": "oleg_companion",
+  "id": "triggerbot",
   "version": "${version}",
-  "name": "OLEG AI",
-  "description": "A Russian-speaking AI companion for Minecraft.",
-  "authors": [
-    "OLEG Team"
-  ],
-  "environment": "*",
+  "name": "TriggerBot",
+  "description": "A configurable client-side trigger assistant for Minecraft 1.21.4.",
+  "authors": ["fafqt553-spec"],
+  "environment": "client",
   "entrypoints": {
-    "main": [
-      "dev.oleg.OlegCompanion"
-    ],
-    "client": [
-      "dev.oleg.OlegClient"
-    ],
-    "voicechat": [
-      "dev.oleg.OlegVoicePlugin"
-    ]
+    "client": ["dev.fafqt.triggerbot.TriggerBotClient"]
   },
   "depends": {
-    "fabricloader": ">=0.16.0",
+    "fabricloader": ">=0.16.10",
     "minecraft": "~1.21.4",
     "java": ">=21",
-    "fabric-api": "*",
-    "voicechat_api": ">=2.6.0"
+    "fabric-api": "*"
   }
 }
