@@ -88,7 +88,6 @@ public final class OlegAiClient {
                     final String result = answer;
                     if (player.getServer() != null) {
                         player.getServer().execute(() -> {
-                            if (player.isDisconnected()) return;
                             player.sendMessage(Text.literal("§bОлег: §f" + result), false);
                             if (error == null && response != null && response.statusCode() >= 200 && response.statusCode() < 300) {
                                 synchronized (history) {
