@@ -25,6 +25,78 @@ public final class OlegAiClient {
 
     private OlegAiClient() {}
 
+    public static void transcribeVoice(ServerPlayerEntity player, byte[] wav) {
+        String key = OlegConfig.get().apiKey == null ? "" : OlegConfig.get().apiKey.trim();
+        if (key.isEmpty()) {
+            player.sendMessage(Text.literal("§bОлег: §fДля распознавания голоса добавь Groq API key в config/oleg-ai.json."), false);
+            return;
+        }
+
+        String boundary = "OlegAiBoundary" + System.nanoTime();
+        byte[] body;
+        try {
+            java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream();
+            writeMultipart(out, boundary, "model", "whisper-large-v3-turbo");
+            writeMultipart(out, boundary, "language", "ru");
+            out.write(("--" + boundary + "\r\n").getBytes(StandardCharsets.UTF_8));
+            out.write("Content-Disposition: form-data; name=\"file\"; filename=\"oleg-voice.wav\"\r\n".getBytes(StandardCharsets.UTF_8));
+            out.write("Content-Type: audio/wav\r\n\r\n".getBytes(StandardCharsets.UTF_8));
+            out.write(wav);
+            out.write("\r\n".getBytes(StandardCharsets.UTF_8));
+            out.write(("--" + boundary + "--\r\n").getBytes(StandardCharsets.UTF_8));
+            body = out.toByteArray();
+        } catch (Exception e) {
+            player.sendMessage(Text.literal("§cОлег: Не удалось подготовить запись голоса."), false);
+            return;
+        }
+
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create("https://api.groq.com/openai/v1/audio/transcriptions"))
+                .timeout(Duration.ofSeconds(60))
+                .header("Authorization", "Bearer " + key)
+                .header("Content-Type", "multipart/form-data; boundary=" + boundary)
+                .POST(HttpRequest.BodyPublishers.ofByteArray(body))
+                .build();
+
+        player.sendMessage(Text.literal("§bОлег: §7Разбираю, что ты сказал..."), false);
+        HTTP.sendAsync(request, HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8))
+                .whenComplete((response, error) -> {
+                    String recognized;
+                    if (error != null) {
+                        recognized = "";
+                    } else if (response.statusCode() < 200 || response.statusCode() >= 300) {
+                        String errorText = "Ошибка распознавания HTTP " + response.statusCode() + ". Проверь лимит Groq.";
+                        if (player.getServer() != null) player.getServer().execute(() -> player.sendMessage(Text.literal("§cОлег: §f" + errorText), false));
+                        return;
+                    } else {
+                        try {
+                            recognized = JsonParser.parseString(response.body()).getAsJsonObject().get("text").getAsString().trim();
+                        } catch (Exception e) {
+                            recognized = "";
+                        }
+                    }
+
+                    final String speech = recognized;
+                    if (player.getServer() != null) {
+                        player.getServer().execute(() -> {
+                            if (speech.isBlank()) {
+                                player.sendMessage(Text.literal("§bОлег: §fНе расслышал. Скажи ещё раз."), false);
+                            } else {
+                                player.sendMessage(Text.literal("§7Ты: " + speech), false);
+                                ask(player, speech);
+                            }
+                        });
+                    }
+                });
+    }
+
+    private static void writeMultipart(java.io.ByteArrayOutputStream out, String boundary, String name, String value) throws java.io.IOException {
+        out.write(("--" + boundary + "\r\n").getBytes(StandardCharsets.UTF_8));
+        out.write(("Content-Disposition: form-data; name=\"" + name + "\"\r\n\r\n").getBytes(StandardCharsets.UTF_8));
+        out.write(value.getBytes(StandardCharsets.UTF_8));
+        out.write("\r\n".getBytes(StandardCharsets.UTF_8));
+    }
+
     public static void ask(ServerPlayerEntity player, String prompt) {
         String key = OlegConfig.get().apiKey == null ? "" : OlegConfig.get().apiKey.trim();
         if (key.isEmpty()) {
