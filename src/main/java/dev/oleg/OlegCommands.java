@@ -1,6 +1,7 @@
 package dev.oleg;
 
 import com.mojang.brigadier.arguments.IntegerArgumentType;
+import com.mojang.brigadier.arguments.StringArgumentType;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.entity.SpawnReason;
 import net.minecraft.server.command.CommandManager;
@@ -20,11 +21,19 @@ public final class OlegCommands {
                     source.sendFeedback(() -> Text.literal("§bOLEG AI §f| Олег появился рядом!"), false);
                     return 1;
                 }))
+                .then(CommandManager.literal("ask")
+                    .then(CommandManager.argument("message", StringArgumentType.greedyString())
+                        .executes(context -> {
+                            OlegAiClient.ask(context.getSource().getPlayer(),
+                                    StringArgumentType.getString(context, "message"));
+                            return 1;
+                        })))
                 .then(CommandManager.literal("status").executes(context -> {
                     OlegConfig cfg = OlegConfig.get();
                     context.getSource().sendFeedback(() -> Text.literal(
                         "§bOLEG AI §7| §fЗлость: §c" + cfg.anger + "% §7| §fСледование: " +
-                        (cfg.follow ? "§aвключено" : "§cвыключено")), false);
+                        (cfg.follow ? "§aвключено" : "§cвыключено") +
+                        " §7| §fИИ: " + (cfg.apiKey == null || cfg.apiKey.isBlank() ? "§cне настроен" : "§aподключён")), false);
                     return 1;
                 }))
                 .then(CommandManager.literal("follow").executes(context -> {
