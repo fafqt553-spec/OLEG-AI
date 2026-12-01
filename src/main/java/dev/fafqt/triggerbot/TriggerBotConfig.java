@@ -12,8 +12,9 @@ public final class TriggerBotConfig {
     public boolean enabled = false;
     public boolean attackPlayers = true;
     public boolean attackMobs = true;
-    public double range = 4.0;
-    public int delayTicks = 2;
+    public boolean smartCrit = true;
+    public double range = 3.0;
+    public int delayTicks = 1;
 
     private Path file() {
         return FabricLoader.getInstance().getConfigDir().resolve("triggerbot.json");
@@ -27,7 +28,8 @@ public final class TriggerBotConfig {
             enabled = getBoolean(json, "enabled", enabled);
             attackPlayers = getBoolean(json, "attackPlayers", attackPlayers);
             attackMobs = getBoolean(json, "attackMobs", attackMobs);
-            range = Math.max(1.0, Math.min(6.0, getDouble(json, "range", range)));
+            smartCrit = getBoolean(json, "smartCrit", smartCrit);
+            range = Math.max(1.0, Math.min(3.0, getDouble(json, "range", range)));
             delayTicks = Math.max(0, Math.min(20, getInt(json, "delayTicks", delayTicks)));
         } catch (Exception ignored) {
             // Keep safe defaults if the config is malformed.
@@ -39,6 +41,7 @@ public final class TriggerBotConfig {
         json.addProperty("enabled", enabled);
         json.addProperty("attackPlayers", attackPlayers);
         json.addProperty("attackMobs", attackMobs);
+        json.addProperty("smartCrit", smartCrit);
         json.addProperty("range", range);
         json.addProperty("delayTicks", delayTicks);
         try {
@@ -52,9 +55,11 @@ public final class TriggerBotConfig {
     private static boolean getBoolean(JsonObject o, String k, boolean d) {
         return o.has(k) ? o.get(k).getAsBoolean() : d;
     }
+
     private static double getDouble(JsonObject o, String k, double d) {
         return o.has(k) ? o.get(k).getAsDouble() : d;
     }
+
     private static int getInt(JsonObject o, String k, int d) {
         return o.has(k) ? o.get(k).getAsInt() : d;
     }
