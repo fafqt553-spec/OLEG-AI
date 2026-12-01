@@ -12,4 +12,4 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = 'oleg-companion'
+rootProject.name = 'oleg-ai'
