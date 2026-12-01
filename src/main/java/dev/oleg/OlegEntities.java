@@ -1,7 +1,9 @@
 package dev.oleg;
 
+import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.SpawnGroup;
+import net.minecraft.entity.mob.MobEntity;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
 import net.minecraft.registry.RegistryKey;
@@ -24,6 +26,7 @@ public final class OlegEntities {
     private OlegEntities() {}
 
     public static void initialize() {
-        OlegCompanion.LOGGER.info("Registered OLEG AI companion entity.");
+        FabricDefaultAttributeRegistry.register(OLEG, MobEntity.createMobAttributes().build());
+        OlegCompanion.LOGGER.info("Registered OLEG AI companion entity and attributes.");
     }
 }
