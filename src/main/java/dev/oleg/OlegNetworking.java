@@ -8,6 +8,7 @@ public final class OlegNetworking {
 
     public static void register() {
         PayloadTypeRegistry.playC2S().register(OlegVoicePayload.ID, OlegVoicePayload.CODEC);
+        PayloadTypeRegistry.playS2C().register(OlegSpeechPayload.ID, OlegSpeechPayload.CODEC);
         ServerPlayNetworking.registerGlobalReceiver(OlegVoicePayload.ID, (payload, context) ->
                 OlegVoiceRecorder.setRecording(context.player(), payload.recording()));
     }
