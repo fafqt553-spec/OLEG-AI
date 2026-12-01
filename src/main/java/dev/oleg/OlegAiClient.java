@@ -4,6 +4,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import net.minecraft.server.network.ServerPlayerEntity;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.text.Text;
 
 import java.net.URI;
@@ -161,6 +162,9 @@ public final class OlegAiClient {
                     if (player.getServer() != null) {
                         player.getServer().execute(() -> {
                             player.sendMessage(Text.literal("§bОлег: §f" + result), false);
+                            if ("Windows".equalsIgnoreCase(OlegConfig.get().voice) && ServerPlayNetworking.canSend(player, OlegSpeechPayload.ID)) {
+                                ServerPlayNetworking.send(player, new OlegSpeechPayload(result));
+                            }
                             if (error == null && response != null && response.statusCode() >= 200 && response.statusCode() < 300) {
                                 synchronized (history) {
                                     history.addLast("U:" + prompt);
