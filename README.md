@@ -1,4 +1,4 @@
-# OLEG — Minecraft Companion
+# OLEG AI
 
 A Fabric companion mod for Minecraft 1.21.4.
 
