@@ -36,10 +36,6 @@ public final class TriggerBotClient implements ClientModInitializer {
         while (TOGGLE_KEY.consumeClick()) {
             CONFIG.enabled = !CONFIG.enabled;
             CONFIG.save();
-            if (client.player != null) {
-                client.gui.setOverlayMessage(
-                        Component.literal("TriggerBot: " + (CONFIG.enabled ? "ON" : "OFF")), false);
-            }
         }
         while (MENU_KEY.consumeClick()) {
             client.gui.setScreen(new TriggerBotScreen());
