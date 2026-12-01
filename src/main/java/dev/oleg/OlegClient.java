@@ -19,7 +19,7 @@ public final class OlegClient implements ClientModInitializer {
             "key.oleg_companion.push_to_talk",
             InputUtil.Type.KEYSYM,
             GLFW.GLFW_KEY_V,
-            KeyBinding.MISC_CATEGORY
+            "category.oleg_companion.controls"
         ));
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             boolean down = talkKey.isPressed();
