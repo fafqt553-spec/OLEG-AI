@@ -12,13 +12,15 @@ A Fabric companion mod for **Minecraft Java 1.21.4**.
 - Hitting Oleg increases anger; at 100% he becomes hostile
 - Oleg's anger is saved in entity data
 - `/oleg ask <message>` — Russian AI chat through Groq
-- Push-to-talk keybind (default V), configurable in Minecraft Controls
+- Push-to-talk voice capture through Simple Voice Chat (default V, configurable in Minecraft Controls)
+- Russian speech-to-text through Groq Whisper; recognized speech is sent to OLEG's AI dialogue
 
 ## Requirements
 
 - Minecraft Java 1.21.4
 - Fabric Loader
 - Fabric API
+- Simple Voice Chat 2.6.0 or newer (Minecraft 1.21.4 build)
 - Java 21
 - Single-player world
 - Internet connection and a Groq API key for AI chat
