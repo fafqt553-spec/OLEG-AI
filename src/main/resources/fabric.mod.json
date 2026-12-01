@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "oleg_companion",
   "version": "${version}",
-  "name": "OLEG — Minecraft Companion",
+  "name": "OLEG AI",
   "description": "A Russian-speaking AI companion for Minecraft.",
   "authors": ["OLEG Team"],
   "environment": "*",
