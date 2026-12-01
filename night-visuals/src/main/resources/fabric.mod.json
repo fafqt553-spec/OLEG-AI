@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "night_visuals",
+  "version": "${version}",
+  "name": "NIGHT VISUALS",
+  "description": "Client-side HUD and visual customization modules for Minecraft 1.21.4.",
+  "authors": ["NIGHT VISUALS"],
+  "environment": "client",
+  "entrypoints": {
+    "client": ["dev.nightvisuals.NightVisualsClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.4",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

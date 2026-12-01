@@ -6,3 +6,4 @@ pluginManagement {
     }
 }
 rootProject.name = 'oleg-ai'
+include 'night-visuals'
