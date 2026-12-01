@@ -1,0 +1,45 @@
+package dev.oleg;
+
+import com.mojang.brigadier.arguments.IntegerArgumentType;
+import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.minecraft.server.command.CommandManager;
+import net.minecraft.text.Text;
+
+public final class OlegCommands {
+    private OlegCommands() {}
+
+    public static void register() {
+        CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) ->
+            dispatcher.register(CommandManager.literal("oleg")
+                .then(CommandManager.literal("status").executes(context -> {
+                    OlegConfig cfg = OlegConfig.get();
+                    context.getSource().sendFeedback(() -> Text.literal(
+                        "§bOLEG AI §7| §fЗлость: §c" + cfg.anger + "% §7| §fСледование: " +
+                        (cfg.follow ? "§aвключено" : "§cвыключено")), false);
+                    return 1;
+                }))
+                .then(CommandManager.literal("follow").executes(context -> {
+                    OlegConfig.get().follow = true;
+                    OlegConfig.save();
+                    context.getSource().sendFeedback(() -> Text.literal("§bОлег: §fБуду держаться рядом."), false);
+                    return 1;
+                }))
+                .then(CommandManager.literal("stay").executes(context -> {
+                    OlegConfig.get().follow = false;
+                    OlegConfig.save();
+                    context.getSource().sendFeedback(() -> Text.literal("§bОлег: §fХорошо, останусь здесь."), false);
+                    return 1;
+                }))
+                .then(CommandManager.literal("anger")
+                    .then(CommandManager.argument("value", IntegerArgumentType.integer(0, 100))
+                        .requires(source -> source.hasPermissionLevel(2))
+                        .executes(context -> {
+                            OlegConfig.get().anger = IntegerArgumentType.getInteger(context, "value");
+                            OlegConfig.save();
+                            context.getSource().sendFeedback(() -> Text.literal("§bOLEG AI §f| Уровень злости: " + OlegConfig.get().anger + "%"), true);
+                            return 1;
+                        })))
+            )
+        );
+    }
+}
